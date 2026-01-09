@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Phone, MapPin, Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useState, useEffect } from "react";
+
+export function Navbar() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    // Close mobile menu when resizing to desktop to prevent aria-hidden issues
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth >= 768) {
+                setIsOpen(false);
+            }
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const pathname = usePathname();
+    const isAdmin = pathname?.startsWith("/admin");
+
+    const navLinks = [
+        { href: "/tires", label: "Shop Tires" },
+        { href: "/wheels", label: "Wheels" },
+        { href: "/services", label: "Services" },
+        { href: "/specials", label: "Specials" },
+        { href: "/about", label: "About" },
+        { href: "/contact", label: "Contact" },
+    ];
+
+    return (
+        <div className="flex flex-col w-full z-50">
+            {/* Top Contact Bar - Hidden on Admin */}
+            {!isAdmin && (
+                <div className="bg-slate-900 text-white text-xs py-2 px-4 md:px-8 flex justify-between items-center">
+                    <div className="flex items-center gap-4">
+                        <a href="tel:3143513377" className="flex items-center gap-1 hover:text-red-400 transition-colors">
+                            <Phone className="w-3 h-3" />
+                            <span>(314) 351-3377</span>
+                        </a>
+                        <span className="hidden sm:inline text-slate-500">|</span>
+                        <a
+                            href="https://maps.google.com/?q=A+and+Q+Custom+Wheels+and+Tires"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center gap-1 hover:text-red-400 transition-colors hidden sm:flex"
+                        >
+                            <MapPin className="w-3 h-3" />
+                            <span>St. Louis, MO</span>
+                        </a>
+                    </div>
+                    <div className="text-slate-400 hidden sm:block">
+                        Open Mon-Sat 9AM - 6PM
+                    </div>
+                </div>
+            )}
+
+            {/* Main Navbar */}
+            <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+                <div className="container mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+                    {/* Logo */}
+                    <Link href="/" className="font-heading font-bold text-2xl tracking-tighter text-slate-900">
+                        A<span className="text-[var(--color-brand-red)]">&</span>Q
+                        <span className="hidden sm:inline ml-2 text-sm font-normal text-slate-500 uppercase tracking-widest">Custom Wheels & Tires</span>
+                    </Link>
+
+                    {/* Desktop Nav - Hidden on Admin */}
+                    {!isAdmin && (
+                        <div className="hidden md:flex items-center gap-6">
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:text-[var(--color-brand-red)] transition-colors"
+                                >
+                                    {link.label}
+                                </Link>
+                            ))}
+                            <Button asChild className="bg-[var(--color-brand-red)] hover:bg-red-700 text-white font-bold">
+                                <Link href="/tires">Find Tires</Link>
+                            </Button>
+                        </div>
+                    )}
+
+                    {/* Mobile Menu Trigger - Hidden on Admin */}
+                    {!isAdmin && (
+                        <div className="md:hidden">
+                            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+                                <SheetTrigger asChild>
+                                    <Button variant="ghost" size="icon">
+                                        <Menu className="w-6 h-6" />
+                                        <span className="sr-only">Menu</span>
+                                    </Button>
+                                </SheetTrigger>
+                                <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                                    <div className="flex flex-col gap-6 mt-8">
+                                        <div className="font-heading text-xl font-bold">Menu</div>
+                                        <div className="flex flex-col gap-4">
+                                            {navLinks.map((link) => (
+                                                <Link
+                                                    key={link.href}
+                                                    href={link.href}
+                                                    onClick={() => setIsOpen(false)}
+                                                    className="text-lg font-medium border-b border-slate-100 pb-2 active:text-[var(--color-brand-red)]"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                        <div className="mt-4">
+                                            <Button asChild className="w-full bg-[var(--color-brand-red)] text-white" size="lg">
+                                                <Link href="/tires" onClick={() => setIsOpen(false)}>Shop Tires Now</Link>
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </SheetContent>
+                            </Sheet>
+                        </div>
+                    )}
+                </div>
+            </nav>
+        </div>
+    );
+}

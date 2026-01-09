@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// admin user model
+model AdminUser {
+  id       String @id @default(uuid())
+  password String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// tire listing model
+model TireListing {
+  id                      String   @id @default(uuid())
+  width                   Int
+  aspect                  Int
+  diameter                Int
+  brand                   String
+  model                   String
+  condition               String   // "NEW" | "USED"
+  status                  String   // "ACTIVE" | "ARCHIVED"
+  installedPriceBeforeTax Float
+  basePrice               Float?
+  installFee              Float?
+  quantity                Int      @default(1)
+  notes                   String?
+  images                  String   // JSON string of image URLs
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@index([width, aspect, diameter, status])
+  @@index([installedPriceBeforeTax])
+  @@index([brand])
+}
+
+// wheel listing model
+model WheelListing {
+  id          String   @id @default(uuid())
+  diameter    Int
+  width       Float
+  boltPattern String
+  brand       String
+  model       String
+  finish      String
+  condition   String
+  status      String   @default("ACTIVE")
+  price       Float
+  quantity    Int      @default(4)
+  images      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([diameter, width, boltPattern, status])
+  @@index([brand])
+}
+
+// shop settings model stores contact and business information
+model ShopSettings {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Contact Information
+  email           String?
+  phone           String?
+  
+  // Business Address
+  street          String?
+  city            String?
+  state           String?
+  country         String?
+  postalCode      String?
+  
+  // Business Hours
+  businessHours   Json?
+  
+  // Social Media Links
+  facebookUrl     String?
+  instagramUrl    String?
+  twitterUrl      String?
+  linkedinUrl     String?
+  youtubeUrl      String?
+  
+  @@map("shop_settings")
+}
+
+// service request model stores customer service requests
+model ServiceRequest {
+  id          String   @id @default(uuid())
+  contactName String
+  phone       String
+  vehicleInfo String?
+  serviceType String
+  issue       String?
+  status      String   @default("NEW")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// service offer model stores service offers
+model ServiceOffer{
+  id          String   @id @default(uuid())
+  serviceName String
+  description String
+  labourPrice Float
+  partsPrice  Float
+  // Foreign key - links to Offer model (Optional)
+  offerId        String?
+  offer          Offer?    @relation(fields: [offerId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// offer type enum
+enum OfferType {
+  DISCOUNT @map("discount")
+  ITEMBUNDLE    @map("itemBundle")
+}
+
+// offer model stores offers
+model Offer {
+  id          String     @id @default(uuid())
+  offerName   String
+  description String
+  type        OfferType
+  serviceOffers  ServiceOffer[]
+  value       String
+  switch      Boolean
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
