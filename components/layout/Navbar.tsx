@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Phone, MapPin, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -63,28 +64,44 @@ export function Navbar() {
 
             {/* Main Navbar */}
             <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-                <div className="container mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+                <div className="container mx-auto px-4 md:px-8 h-28 flex items-center justify-between">
                     {/* Logo */}
-                    <Link href="/" className="font-heading font-bold text-2xl tracking-tighter text-slate-900">
-                        A<span className="text-[var(--color-brand-red)]">&</span>Q
-                        <span className="hidden sm:inline ml-2 text-sm font-normal text-slate-500 uppercase tracking-widest">Custom Wheels & Tires</span>
+                    {/* Logo */}
+                    <Link href="/" className="flex items-center group">
+                        <Image
+                            src="/uploads/Logo1.jpeg"
+                            alt="A&Q Custom Wheels and Tires"
+                            width={300}
+                            height={100}
+                            className="h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                            priority
+                        />
                     </Link>
 
                     {/* Desktop Nav - Hidden on Admin */}
                     {!isAdmin && (
-                        <div className="hidden md:flex items-center gap-6">
-                            {navLinks.map((link) => (
+                        <div className="hidden md:flex items-center h-full ml-8">
+                            {navLinks.map((link, i) => (
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className="text-sm font-medium text-slate-600 hover:text-slate-900 hover:text-[var(--color-brand-red)] transition-colors"
+                                    className={`
+                                        group relative h-full px-8 flex items-center justify-center transform -skew-x-12 border-r border-slate-100/50
+                                        transition-all duration-300 hover:bg-[var(--color-brand-red)] hover:text-white
+                                        ${i === 0 ? 'border-l' : ''}
+                                        text-slate-600 font-bold uppercase tracking-wider text-sm
+                                    `}
                                 >
-                                    {link.label}
+                                    <span className="transform skew-x-12 inline-block">
+                                        {link.label}
+                                    </span>
                                 </Link>
                             ))}
-                            <Button asChild className="bg-[var(--color-brand-red)] hover:bg-red-700 text-white font-bold">
-                                <Link href="/tires">Find Tires</Link>
-                            </Button>
+                            <div className="ml-4 transform -skew-x-12 h-full flex items-center">
+                                <Button asChild className="transform skew-x-12 bg-[var(--color-brand-red)] hover:bg-red-700 text-white font-bold rounded-none px-8 h-10 shadow-lg">
+                                    <Link href="/tires">Find Tires</Link>
+                                </Button>
+                            </div>
                         </div>
                     )}
 

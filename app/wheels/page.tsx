@@ -27,12 +27,12 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
     const searchResults = isSearching ? await getWheels(resolvedSearchParams) : [];
 
     const wheelCategories = [
-        { name: "Gloss Black", image: "https://images.unsplash.com/photo-1549557404-5f11a4325c2a?auto=format&fit=crop&q=80" },
-        { name: "Chrome Luxury", image: "https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&q=80" },
-        { name: "Off-Road Beadlock", image: "https://images.unsplash.com/photo-1532588235288-fa0f9ba96283?auto=format&fit=crop&q=80" },
-        { name: "Matte Bronze", image: "https://images.unsplash.com/photo-1611116239121-789f21f7c023?auto=format&fit=crop&q=80" },
-        { name: "Silver OEM Style", image: "https://images.unsplash.com/photo-1616766524357-124b6f1766a5?auto=format&fit=crop&q=80" },
-        { name: "Two-Tone Machine", image: "https://images.unsplash.com/photo-1594911772125-07fc7a2d8d9f?auto=format&fit=crop&q=80" },
+        { name: "Gloss Black", image: "https://i0.wp.com/getyourwheels.com/wp-content/uploads/2021/07/4365.jpg?resize=768%2C768&ssl=1 " },
+        { name: "Chrome Luxury", image: "https://i0.wp.com/getyourwheels.com/wp-content/uploads/2022/11/5435.jpg?fit=800%2C800&ssl=1" },
+        { name: "Off-Road Beadlock", image: "https://industrialmotoring.com/cdn/shop/products/WELDOFF-ROADCINCHBEADLOCK2_600x.jpg?v=1633010146" },
+        { name: "Matte Bronze", image: "https://mazdashopusa.com/cdn/shop/products/Fast-Wheels-FC04-Alloy-Wheel-Matte-Bronze-18-19-3_98ee17f1_5000x.jpg?v=1748475935" },
+        { name: "Silver OEM Style", image: "https://www.hubcaphaven.com/mm5/graphics/00000001/aly71361_bmw_z4_wheel_lg.jpg " },
+        { name: "Two-Tone Machine", image: "https://cdn11.bigcommerce.com/s-60u4maydte/images/stencil/1280x1280/products/1367/8904/CV65-18085-6550-26MB12-1__86865.1736864806.jpg?c=2" },
     ];
 
     return (
@@ -117,11 +117,11 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
                                         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
                                         <span className="absolute bottom-4 left-4 text-white text-xl font-bold">{wheel.name}</span>
                                     </div>
-                                    <CardFooter className="pt-4">
+                                    {/* <CardFooter className="pt-4">
                                         <Button asChild variant="secondary" className="w-full">
                                             <a href="tel:3143513377">Inquire</a>
                                         </Button>
-                                    </CardFooter>
+                                    </CardFooter> */}
                                 </Card>
                             ))}
                         </div>
