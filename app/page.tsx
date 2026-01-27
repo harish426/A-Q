@@ -67,7 +67,7 @@ export default function Home() {
       <OffersMarquee />
 
       {/* Value Props - "Advertising" Style Icons */}
-      <section className="bg-slate-50 pt-32 pb-20">
+      <section className="bg-black pt-32 pb-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
@@ -76,11 +76,11 @@ export default function Home() {
               { icon: Clock, title: "Fast Turnaround", desc: "Same-day service on most tires and repairs." }
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center p-6">
-                <div className="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center text-[var(--color-brand-red)] mb-6 transform rotate-3 hover:rotate-6 transition-transform duration-300">
+                <div className="w-16 h-16 bg-slate-900 rounded-2xl shadow-lg border border-slate-800 flex items-center justify-center text-[var(--color-brand-red)] mb-6 transform rotate-3 hover:rotate-6 transition-transform duration-300">
                   <item.icon className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 font-heading">{item.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{item.desc}</p>
+                <h3 className="text-xl font-bold text-white mb-2 font-heading">{item.title}</h3>
+                <p className="text-slate-400 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -88,16 +88,16 @@ export default function Home() {
       </section>
 
       {/* Featured Services - Magazine Layout */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-slate-950">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
             <div>
               <span className="text-[var(--color-brand-red)] font-bold tracking-widest uppercase text-sm mb-2 block">Our Expertise</span>
-              <h2 className="text-4xl md:text-5xl font-black font-heading text-slate-900 tracking-tight">
+              <h2 className="text-4xl md:text-5xl font-black font-heading text-white tracking-tight">
                 MASTER MECHANICS
               </h2>
             </div>
-            <Button asChild variant="ghost" className="text-slate-900 hover:bg-slate-100 group">
+            <Button asChild variant="ghost" className="text-white hover:bg-slate-900 group">
               <Link href="/services">
                 View All Services <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -157,22 +157,22 @@ export default function Home() {
       </section>
 
       {/* Info Grid Section */}
-      <section className="bg-white py-20 border-t border-slate-100">
+      <section className="bg-black py-20 border-t border-slate-900">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {/* History Card - Wide */}
-            <div className="col-span-1 md:col-span-2 lg:col-span-2 bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
-              <h3 className="text-2xl font-bold font-heading mb-4 text-slate-900 group-hover:text-[var(--color-brand-red)] transition-colors">Since 2012</h3>
-              <p className="text-slate-600 text-lg leading-relaxed">
+            <div className="col-span-1 md:col-span-2 lg:col-span-2 bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
+              <h3 className="text-2xl font-bold font-heading mb-4 text-white group-hover:text-[var(--color-brand-red)] transition-colors">Since 2012</h3>
+              <p className="text-slate-400 text-lg leading-relaxed">
                 We have been providing quality tires, wheels and service since 2012. We host the largest wheel display in St. Louis with over 400 wheels from 20+ manufacturers. The friendly faces of our family business are available to serve you.
               </p>
             </div>
 
             {/* Layaway Card */}
             <div className="bg-[var(--color-brand-red)] p-8 rounded-2xl text-white transform hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-              <h3 className="text-2xl font-black font-heading mb-2 uppercase tracking-tight">Layaway AVAILABLE!</h3>
-              <div className="text-4xl font-black mb-1">20% DOWN</div>
+              <h3 className="text-2xl font-black font-heading mb-2 uppercase tracking-tight">ACIMA AVAILABLE!</h3>
+              <div className="text-4xl font-black mb-1">FINANCE</div>
               <div className="text-xl opacity-90">for 90 Days</div>
             </div>
 
@@ -191,9 +191,9 @@ export default function Home() {
             </Link>
 
             {/* Specialty Tires */}
-            <Link href="/tires" className="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
-              <h3 className="text-xl font-bold font-heading mb-2 text-slate-900">Specialty Tires</h3>
-              <p className="text-slate-600 mb-6">Trailer, ATV, & Lawn tires available.</p>
+            <Link href="/tires" className="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
+              <h3 className="text-xl font-bold font-heading mb-2 text-white">Specialty Tires</h3>
+              <p className="text-slate-400 mb-6">Trailer, ATV, & Lawn tires available.</p>
               <span className="inline-flex items-center font-bold text-[var(--color-brand-red)]">
                 Learn more <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </span>
@@ -209,15 +209,15 @@ export default function Home() {
             </Link> */}
 
             {/* Benefits */}
-            <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
-              <h3 className="text-xl font-bold font-heading mb-4 text-slate-900">Why Choose Us?</h3>
+            <div className="bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
+              <h3 className="text-xl font-bold font-heading mb-4 text-white">Why Choose Us?</h3>
               <ul className="space-y-3">
                 {[
                   "New and used tires from major manufacturers",
                   "We support local unions and family businesses",
                   "75% of our customers are repeat business"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start text-slate-600">
+                  <li key={i} className="flex items-start text-slate-400">
                     <Star className="w-5 h-5 mr-3 text-[var(--color-brand-red)] shrink-0" />
                     <span className="text-sm">{item}</span>
                   </li>
@@ -226,8 +226,8 @@ export default function Home() {
             </div>
 
             {/* Services List */}
-            <div className="md:col-span-2 bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
-              <h3 className="text-xl font-bold font-heading mb-4 text-slate-900">Our Services Include</h3>
+            <div className="md:col-span-2 bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-[var(--color-brand-red)] hover:shadow-lg transition-all duration-300 group">
+              <h3 className="text-xl font-bold font-heading mb-4 text-white">Our Services Include</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   "Brake installation",
@@ -241,7 +241,7 @@ export default function Home() {
                   "Powder Coating",
                   "Rust & Corrosion Repair"
                 ].map((item, i) => (
-                  <div key={i} className="flex items-center text-slate-700 font-medium p-3 bg-white rounded-lg border border-slate-100 hover:border-slate-200 transition-colors">
+                  <div key={i} className="flex items-center text-slate-300 font-medium p-3 bg-black rounded-lg border border-slate-800 hover:border-slate-700 transition-colors">
                     <div className="w-2 h-2 rounded-full bg-[var(--color-brand-red)] mr-3" />
                     {item}
                   </div>

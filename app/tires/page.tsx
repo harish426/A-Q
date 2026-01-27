@@ -53,14 +53,14 @@ export default async function ShopTiresPage(props: {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 pb-20">
+        <div className="min-h-screen bg-black pb-20">
             {/* Header / Search Area */}
             <div className="bg-slate-900 text-white py-8">
                 <div className="container mx-auto px-4">
                     <h1 className="text-3xl font-bold font-heading mb-6">Shop Tires</h1>
                     <div className="max-w-4xl">
                         <TireSearchWidget
-                            className="shadow-none border-none bg-transparent text-slate-900"
+                            className="shadow-none border-none bg-transparent text-white"
                             availableWidths={availableWidths}
                             availableAspects={availableAspects}
                             availableDiameters={availableDiameters}
@@ -80,9 +80,9 @@ export default async function ShopTiresPage(props: {
                 </div>
 
                 {listings.length === 0 ? (
-                    <div className="text-center py-20 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <div className="text-center py-20 bg-slate-900 rounded-xl border border-slate-800 shadow-sm">
                         <Info className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                        <h3 className="text-xl font-bold text-slate-900 mb-2">No tires found for this size</h3>
+                        <h3 className="text-xl font-bold text-white mb-2">No tires found for this size</h3>
                         <p className="text-slate-500 max-w-md mx-auto mb-6">
                             We might not have this exact size listed online, but we often have new inventory arriving daily.
                         </p>

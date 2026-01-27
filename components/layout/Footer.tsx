@@ -3,7 +3,7 @@ import { Facebook, MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export function Footer() {
     return (
-        <footer className="bg-slate-900 text-white pt-12 pb-6 md:pb-12">
+        <footer className="bg-slate-950 text-white pt-12 pb-6 md:pb-12 border-t border-slate-900">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
@@ -17,7 +17,7 @@ export function Footer() {
                             Your trusted local shop for affordable tires, custom wheels, and full-service auto repair in St. Louis.
                         </p>
                         <div className="flex gap-4 pt-2">
-                            <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-[var(--color-brand-red)] transition-colors">
+                            <a href="#" className="p-2 bg-slate-900 rounded-full hover:bg-[var(--color-brand-red)] transition-colors border border-slate-800">
                                 <Facebook className="w-5 h-5" />
                             </a>
                         </div>
@@ -27,11 +27,11 @@ export function Footer() {
                     <div className="space-y-4">
                         <h4 className="text-lg font-bold">Quick Links</h4>
                         <ul className="space-y-2 text-sm text-slate-400">
-                            <li><Link href="/tires" className="hover:text-white transition-colors">Shop Tires</Link></li>
-                            <li><Link href="/wheels" className="hover:text-white transition-colors">Custom Wheels</Link></li>
-                            <li><Link href="/services" className="hover:text-white transition-colors">Auto Repair Services</Link></li>
-                            <li><Link href="/specials" className="hover:text-white transition-colors">Current Specials</Link></li>
-                            <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+                            <li><Link href="/tires" className="hover:text-[var(--color-brand-red)] transition-colors">Shop Tires</Link></li>
+                            <li><Link href="/wheels" className="hover:text-[var(--color-brand-red)] transition-colors">Custom Wheels</Link></li>
+                            <li><Link href="/services" className="hover:text-[var(--color-brand-red)] transition-colors">Auto Repair Services</Link></li>
+                            <li><Link href="/specials" className="hover:text-[var(--color-brand-red)] transition-colors">Current Specials</Link></li>
+                            <li><Link href="/contact" className="hover:text-[var(--color-brand-red)] transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
 
@@ -42,18 +42,18 @@ export function Footer() {
                             <div className="flex items-start gap-3">
                                 <MapPin className="w-5 h-5 text-[var(--color-brand-red)] shrink-0" />
                                 <span>
-                                    3909 S Broadway<br />
+                                    4036 S Grand<br />
                                     St. Louis, MO 63118
                                 </span>
                             </div>
                             <div className="flex items-center gap-3">
                                 <Phone className="w-5 h-5 text-[var(--color-brand-red)] shrink-0" />
-                                <a href="tel:3143513377" className="hover:text-white transition-colors">(314) 351-3377</a>
+                                <a href="tel:3143513377" className="hover:text-white transition-colors">(314)-351-3377</a>
                             </div>
                             <div className="flex items-start gap-3">
                                 <Clock className="w-5 h-5 text-[var(--color-brand-red)] shrink-0" />
                                 <div>
-                                    <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
+                                    <p>Mon - Sat: 8:00 AM - 6:00 PM</p>
                                     <p>Sun: Closed</p>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@ export function Footer() {
                     </div>
                 </div>
 
-                <div className="border-t border-slate-800 mt-10 pt-6 text-center text-slate-500 text-xs">
+                <div className="border-t border-slate-900 mt-10 pt-6 text-center text-slate-500 text-xs">
                     <p>© {new Date().getFullYear()} A and Q Custom Wheels and Tires. All rights reserved.</p>
                 </div>
             </div>

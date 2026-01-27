@@ -39,7 +39,7 @@ export function Navbar() {
         <div className="flex flex-col w-full z-50">
             {/* Top Contact Bar - Hidden on Admin */}
             {!isAdmin && (
-                <div className="bg-slate-900 text-white text-xs py-2 px-4 md:px-8 flex justify-between items-center">
+                <div className="bg-black text-white text-xs py-2 px-4 md:px-8 flex justify-between items-center border-b border-white/10">
                     <div className="flex items-center gap-4">
                         <a href="tel:3143513377" className="flex items-center gap-1 hover:text-red-400 transition-colors">
                             <Phone className="w-3 h-3" />
@@ -63,7 +63,7 @@ export function Navbar() {
             )}
 
             {/* Main Navbar */}
-            <nav className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+            <nav className="bg-slate-950 border-b border-white/10 sticky top-0 z-40 shadow-xl shadow-black/20">
                 <div className="container mx-auto px-4 md:px-8 h-28 flex items-center justify-between">
                     {/* Logo */}
                     {/* Logo */}
@@ -86,10 +86,10 @@ export function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     className={`
-                                        group relative h-full px-8 flex items-center justify-center transform -skew-x-12 border-r border-slate-100/50
+                                        group relative h-full px-8 flex items-center justify-center transform -skew-x-12 border-r border-white/5
                                         transition-all duration-300 hover:bg-[var(--color-brand-red)] hover:text-white
                                         ${i === 0 ? 'border-l' : ''}
-                                        text-slate-600 font-bold uppercase tracking-wider text-sm
+                                        text-slate-300 font-bold uppercase tracking-wider text-sm
                                     `}
                                 >
                                     <span className="transform skew-x-12 inline-block">
@@ -115,7 +115,7 @@ export function Navbar() {
                                         <span className="sr-only">Menu</span>
                                     </Button>
                                 </SheetTrigger>
-                                <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                                <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-slate-950 border-l border-white/10 text-white">
                                     <div className="flex flex-col gap-6 mt-8">
                                         <div className="font-heading text-xl font-bold">Menu</div>
                                         <div className="flex flex-col gap-4">
@@ -124,7 +124,7 @@ export function Navbar() {
                                                     key={link.href}
                                                     href={link.href}
                                                     onClick={() => setIsOpen(false)}
-                                                    className="text-lg font-medium border-b border-slate-100 pb-2 active:text-[var(--color-brand-red)]"
+                                                    className="text-lg font-medium border-b border-white/10 pb-2 active:text-[var(--color-brand-red)] text-slate-200"
                                                 >
                                                     {link.label}
                                                 </Link>

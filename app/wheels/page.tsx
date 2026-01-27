@@ -36,7 +36,7 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
     ];
 
     return (
-        <div className="bg-slate-50 min-h-screen pb-20">
+        <div className="bg-black min-h-screen pb-20">
             <div className="bg-slate-900 text-white pt-12 pb-24 relative overflow-visible">
                 <div className="container mx-auto px-4 text-center relative z-10">
                     <h1 className="text-4xl font-bold font-heading mb-4">Custom Wheels</h1>
@@ -61,7 +61,7 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
                 {isSearching ? (
                     <div className="mt-12">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-2xl font-bold text-slate-900">
+                            <h2 className="text-2xl font-bold text-white">
                                 Found {searchResults.length} Wheels
                             </h2>
                             <Button variant="ghost" asChild>
@@ -76,7 +76,7 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-12 bg-white rounded-xl border border-slate-200">
+                            <div className="text-center py-12 bg-slate-900 rounded-xl border border-slate-800">
                                 <p className="text-slate-500 text-lg">No wheels found matching your criteria.</p>
                                 <Button variant="link" asChild className="mt-2">
                                     <Link href="/wheels">View all categories</Link>
@@ -86,8 +86,8 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
                     </div>
                 ) : (
                     <>
-                        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mb-8 text-center mt-8">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-2">Looking for a specific set?</h2>
+                        <div className="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-sm mb-8 text-center mt-8">
+                            <h2 className="text-2xl font-bold text-white mb-2">Looking for a specific set?</h2>
                             <p className="text-slate-600 mb-6">
                                 We can order almost any brand of wheels. Send us a picture of what you want!
                             </p>
@@ -107,7 +107,7 @@ export default async function WheelsPage({ searchParams }: WheelsPageProps) {
                             </div>
                         </div>
 
-                        <h2 className="text-2xl font-bold text-slate-900 mb-6">Popular Styles</h2>
+                        <h2 className="text-2xl font-bold text-white mb-6">Popular Styles</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {wheelCategories.map((wheel) => (
                                 <Card key={wheel.name} className="overflow-hidden hover:shadow-lg transition-shadow">

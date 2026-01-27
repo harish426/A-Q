@@ -30,7 +30,7 @@ export default async function ContactPage() {
     ].filter(link => link.url); // Only show links that exist
 
     return (
-        <div className="bg-slate-50 min-h-screen">
+        <div className="bg-black min-h-screen">
             {/* Hero Section */}
             <section className="bg-slate-900 text-white py-20">
                 <div className="container mx-auto px-4 text-center">
@@ -48,7 +48,7 @@ export default async function ContactPage() {
 
                     {/* Contact Information */}
                     <div className="lg:col-span-1 space-y-8">
-                        <Card className="border-none shadow-lg bg-white overflow-hidden">
+                        <Card className="border-none shadow-lg bg-slate-900 overflow-hidden">
                             <div className="bg-[var(--color-brand-red)] p-4">
                                 <h3 className="text-white font-bold text-lg flex items-center gap-2">
                                     <Phone className="w-5 h-5" /> Contact Info
@@ -57,13 +57,13 @@ export default async function ContactPage() {
                             <CardContent className="p-6 space-y-6">
                                 <div>
                                     <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Phone</p>
-                                    <a href={`tel:${contactInfo.phone}`} className="text-xl font-bold text-slate-900 hover:text-[var(--color-brand-red)] transition-colors">
+                                    <a href={`tel:${contactInfo.phone}`} className="text-xl font-bold text-white hover:text-[var(--color-brand-red)] transition-colors">
                                         {contactInfo.phone}
                                     </a>
                                 </div>
                                 <div>
                                     <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider mb-1">Email</p>
-                                    <a href={`mailto:${contactInfo.email}`} className="text-lg font-medium text-slate-900 hover:text-[var(--color-brand-red)] transition-colors">
+                                    <a href={`mailto:${contactInfo.email}`} className="text-lg font-medium text-white hover:text-[var(--color-brand-red)] transition-colors">
                                         {contactInfo.email}
                                     </a>
                                 </div>
@@ -89,7 +89,7 @@ export default async function ContactPage() {
                             </CardContent>
                         </Card>
 
-                        <Card className="border-none shadow-lg bg-white overflow-hidden">
+                        <Card className="border-none shadow-lg bg-slate-900 overflow-hidden">
                             <div className="bg-slate-800 p-4">
                                 <h3 className="text-white font-bold text-lg flex items-center gap-2">
                                     <Clock className="w-5 h-5" /> Business Hours
@@ -119,9 +119,9 @@ export default async function ContactPage() {
                                     className="w-full h-full object-cover grayscale"
                                 />
                             </div>
-                            <div className="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-xl text-center z-10 max-w-md mx-4">
+                            <div className="bg-slate-900/90 backdrop-blur-sm p-8 rounded-xl shadow-xl text-center z-10 max-w-md mx-4">
                                 <MapPin className="w-12 h-12 text-[var(--color-brand-red)] mx-auto mb-4 animate-bounce" />
-                                <h3 className="text-2xl font-bold text-slate-900 mb-2">Locate Us</h3>
+                                <h3 className="text-2xl font-bold text-white mb-2">Locate Us</h3>
                                 <p className="text-slate-600 mb-6">
                                     {contactInfo.address}
                                 </p>

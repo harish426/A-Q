@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export default function AboutPage() {
     return (
-        <div className="bg-slate-50 min-h-screen">
+        <div className="bg-black min-h-screen">
             {/* Hero Section */}
             <section className="bg-slate-900 text-white py-20">
                 <div className="container mx-auto px-4 text-center">
@@ -26,7 +26,7 @@ export default function AboutPage() {
                 <section className="grid md:grid-cols-2 gap-12 items-center">
                     <div>
                         <span className="text-[var(--color-brand-red)] font-bold tracking-widest uppercase text-sm mb-2 block">Our Expertise</span>
-                        <h2 className="text-3xl font-bold text-slate-900 mb-6">Expert Auto Repairs</h2>
+                        <h2 className="text-3xl font-bold text-white mb-6">Expert Auto Repairs</h2>
                         <p className="text-slate-600 mb-6 text-lg">
                             Our team of certified mechanics uses state-of-the-art diagnostic equipment to service all makes and models.
                             From routine maintenance to complex engine repairs, we treat every vehicle as if it were our own.
@@ -38,7 +38,7 @@ export default function AboutPage() {
                                 { icon: Gauge, label: "Alignments" },
                                 { icon: Wrench, label: "Tune-ups" },
                             ].map((item, i) => (
-                                <div key={i} className="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                                <div key={i} className="flex items-center gap-3 bg-slate-900 p-3 rounded-lg shadow-sm border border-slate-800">
                                     <item.icon className="w-5 h-5 text-[var(--color-brand-red)]" />
                                     <span className="font-semibold text-slate-800">{item.label}</span>
                                 </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
                                 <Button asChild size="lg" className="bg-[var(--color-brand-red)] hover:bg-red-700 font-bold border-none">
                                     <Link href="/wheels">Shop Wheels</Link>
                                 </Button>
-                                <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                                <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-slate-800">
                                     <Link href="/tires">Shop Tires</Link>
                                 </Button>
                             </div>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 <section className="grid md:grid-cols-3 gap-8">
                     <Card className="border-none shadow-none bg-transparent">
                         <CardContent className="flex flex-col items-center text-center p-6">
-                            <div className="w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center text-[var(--color-brand-red)] mb-4">
+                            <div className="w-12 h-12 bg-slate-900 rounded-full shadow-md flex items-center justify-center text-[var(--color-brand-red)] mb-4">
                                 <MapPin className="w-6 h-6" />
                             </div>
                             <h3 className="font-bold text-lg mb-2">Visit Us</h3>
@@ -121,7 +121,7 @@ export default function AboutPage() {
                     </Card>
                     <Card className="border-none shadow-none bg-transparent">
                         <CardContent className="flex flex-col items-center text-center p-6">
-                            <div className="w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center text-[var(--color-brand-red)] mb-4">
+                            <div className="w-12 h-12 bg-slate-900 rounded-full shadow-md flex items-center justify-center text-[var(--color-brand-red)] mb-4">
                                 <Clock className="w-6 h-6" />
                             </div>
                             <h3 className="font-bold text-lg mb-2">Business Hours</h3>

@@ -12,7 +12,7 @@ export default async function SpecialsPage() {
     });
 
     return (
-        <div className="bg-slate-50 min-h-screen pb-20">
+        <div className="bg-black min-h-screen pb-20">
             {/* Hero Section */}
             <div className="bg-slate-900 text-white py-12">
                 <div className="container mx-auto px-4 text-center">
@@ -26,16 +26,16 @@ export default async function SpecialsPage() {
             <div className="container mx-auto px-4 py-12">
 
                 {specials.length === 0 ? (
-                    <div className="text-center p-12 bg-white rounded-xl shadow-sm border border-slate-200 max-w-2xl mx-auto">
+                    <div className="text-center p-12 bg-slate-900 rounded-xl shadow-sm border border-slate-800 max-w-2xl mx-auto">
                         <Tag className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                        <h3 className="text-xl font-bold text-slate-900">No Specials Found</h3>
+                        <h3 className="text-xl font-bold text-white">No Specials Found</h3>
                         <p className="text-slate-500 mt-2">Check back soon for new deals!</p>
                     </div>
                 ) : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {specials.map((offer) => (
                             <Card key={offer.id} className="overflow-hidden border-l-4 border-l-[var(--color-brand-red)] shadow-md hover:shadow-lg transition-shadow">
-                                <CardHeader className="bg-white pb-3">
+                                <CardHeader className="bg-slate-900 pb-3">
                                     <div className="flex justify-between items-start gap-4">
                                         <div>
                                             <div className="flex items-center gap-2 mb-2">
@@ -48,7 +48,7 @@ export default async function SpecialsPage() {
                                                     </Badge>
                                                 )}
                                             </div>
-                                            <CardTitle className="text-xl font-bold text-slate-900 line-clamp-2">
+                                            <CardTitle className="text-xl font-bold text-white line-clamp-2">
                                                 {offer.offerName}
                                             </CardTitle>
                                         </div>
@@ -59,7 +59,7 @@ export default async function SpecialsPage() {
                                         </div>
                                     </div>
                                 </CardHeader>
-                                <CardContent className="bg-slate-50/50 pt-4 h-full">
+                                <CardContent className="bg-slate-950 pt-4 h-full">
                                     <p className="text-slate-700">
                                         {offer.description}
                                     </p>
