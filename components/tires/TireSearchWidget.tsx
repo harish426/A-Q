@@ -60,7 +60,7 @@ export function TireSearchWidget({
                     Find Tires
                 </CardTitle>
             </CardHeader>
-            <CardContent className="p-6 bg-white rounded-b-xl">
+            <CardContent className="p-6 bg-white text-slate-900 rounded-b-xl">
                 <Tabs defaultValue="dropdown" onValueChange={setActiveTab} className="w-full">
                     <TabsList className="grid w-full grid-cols-2 mb-6">
                         <TabsTrigger value="dropdown">Select Size</TabsTrigger>
