@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tag, Calendar } from "lucide-react";
+import { OfferType } from "@prisma/client";
 
 export const dynamic = 'force-dynamic';
 
@@ -39,8 +40,8 @@ export default async function SpecialsPage() {
                                     <div className="flex justify-between items-start gap-4">
                                         <div>
                                             <div className="flex items-center gap-2 mb-2">
-                                                <Badge variant={offer.type === 'discount' ? 'destructive' : 'default'} className={offer.type === 'discount' ? "bg-[var(--color-brand-red)]" : "bg-blue-600"}>
-                                                    {offer.type === 'discount' ? 'Discount' : 'Bundle'}
+                                                <Badge variant={offer.type === OfferType.DISCOUNT ? 'destructive' : 'default'} className={offer.type === OfferType.DISCOUNT ? "bg-[var(--color-brand-red)]" : "bg-blue-600"}>
+                                                    {offer.type === OfferType.DISCOUNT ? 'Discount' : 'Bundle'}
                                                 </Badge>
                                                 {!offer.switch && (
                                                     <Badge variant="outline" className="text-slate-400 border-slate-300">

@@ -25,13 +25,13 @@ async function main() {
   // 2. Shop Settings (Singleton)
   // ... (keep settings if needed, or remove if user wants clean slate. I'll keep settings as they are essential)
   await prisma.shopSettings.upsert({
-    where: { id: 1 },
+    where: { id: "default" },
     update: {},
     create: {
-      id: 1,
-      defaultInstallFee: 20.0,
-      primaryPhone: "314-351-3377",
-      wheelRepairPhone: "314-351-3377",
+      id: "default",
+      // defaultInstallFee: 20.0,
+      // primaryPhone: "314-351-3377",
+      // wheelRepairPhone: "314-351-3377",
     },
   });
 
