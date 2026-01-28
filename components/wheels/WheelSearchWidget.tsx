@@ -42,7 +42,7 @@ export function WheelSearchWidget({ className, availableDiameters, availableWidt
                     Find Wheels
                 </CardTitle>
             </CardHeader>
-            <CardContent className="p-6 bg-white rounded-b-xl">
+            <CardContent className="p-6 bg-white text-slate-900 rounded-b-xl">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                     <div className="space-y-2">
                         <Label htmlFor="diameter">Diameter</Label>
