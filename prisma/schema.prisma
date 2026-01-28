@@ -136,3 +136,12 @@ model Offer {
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 }
+
+// Image model for storing images in the database
+model Image {
+  id        String   @id @default(uuid())
+  data      Bytes    // Stores the actual binary data of the image
+  mimeType  String   // stores "image/png", "image/jpeg", etc.
+  fileName  String?
+  createdAt DateTime @default(now())
+}

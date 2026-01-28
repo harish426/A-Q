@@ -1,26 +1,18 @@
-
-import fs from "fs";
-import path from "path";
-import { v4 as uuidv4 } from "uuid";
+import { prisma } from "@/lib/prisma";
 
 export async function saveUploadedFile(file: File): Promise<string> {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Ensure uploads directory exists
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(uploadDir)) {
-        fs.mkdirSync(uploadDir, { recursive: true });
-    }
+    // Save to database
+    const image = await prisma.image.create({
+        data: {
+            data: buffer,
+            mimeType: file.type || "application/octet-stream",
+            fileName: file.name
+        }
+    });
 
-    // Generate unique filename
-    const ext = path.extname(file.name);
-    const fileName = `${uuidv4()}${ext}`;
-    const filePath = path.join(uploadDir, fileName);
-
-    // Write file
-    fs.writeFileSync(filePath, buffer);
-
-    // Return public URL
-    return `/uploads/${fileName}`;
+    // Return API URL
+    return `/api/images/${image.id}`;
 }
